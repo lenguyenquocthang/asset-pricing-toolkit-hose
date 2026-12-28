@@ -6,7 +6,7 @@
 
 **Finding 1.** The 99% VaR of each stock is about 6.9%, close to the 7% daily price limit. Diversification lowers portfolio VaR by 19.0% at the 90% level and by only 0.7% at 99%.
 
-**Finding 2.** The 99% VaR understates the frequency of losses: the Kupiec test rejects 10 of 12 cases. The 95% historical VaR is not rejected for any series.
+**Finding 2.** The 99% VaR understates the frequency of losses: the Kupiec test rejects 10 of 12 cases (3 stocks and the portfolio × 3 models). The 95% historical VaR is not rejected for any series.
 
 **Finding 3.** A tree that uses average up and down moves understates volatility by 24%. A moment-matched tree gives 90% intervals that contain 88% – 94% of actual prices.
 

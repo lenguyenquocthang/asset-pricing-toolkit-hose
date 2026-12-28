@@ -16,7 +16,7 @@ VaR uses historical simulation, the normal distribution and GARCH(1,1) with Stud
 |---|---|
 | One-day VaR of the portfolio (25% PDR, 50% GEX, 25% NKG) | 4.38% at 95% and 6.87% at 99%; the 99% VaR is bounded by the 7% price limit |
 | Diversification | Portfolio VaR is 19.0% below the sum of stock VaRs at the 90% level, but only 0.7% below at 99%; all three stocks closed at the floor price in 5 sessions |
-| 99% VaR backtest | Rejected by the Kupiec test in 10 of 12 cases; 5 to 8 portfolio violations against 1.55 expected |
+| 99% VaR backtest | Rejected by the Kupiec test in 10 of 12 cases (3 stocks and the portfolio × 3 models); 5 to 8 portfolio violations against 1.55 expected |
 | 95% VaR backtest | Historical simulation is not rejected for any series; for GEX its violations cluster (Christoffersen joint p = 0.010) |
 | Tree calibration | Setting u and d to average moves understates volatility by 24%; matching moments removes this bias |
 | NKG, 105 sessions out of sample | 90% interval VND 13,835 – 36,430; actual price 26,450 |
@@ -33,13 +33,13 @@ One sample of 306 sessions with a single sharp decline; low test power at the 99
 | `presentation/` | Scroll presentation (VI/EN, light/dark) |
 | `report/` | Research report (VI/EN) |
 | `data/` | How to obtain the data (files not included) |
-| `reestimation/` | Python code, results (JSON) and figure |
+| `code/` | Python code, results (JSON) and figure |
 | `SUMMARY.md` | One-page summary |
 
 Save the data file in `data/` first (see `data/README.md`), then:
 
 ```bash
-cd reestimation && pip install -r requirements.txt
+cd code && pip install -r requirements.txt
 python run.py
 python make_figures.py
 ```
