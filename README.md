@@ -2,7 +2,7 @@
 
 A pricing toolkit (factor models, bonds, stocks, options) and an empirical study of **Value at Risk and binomial-tree forecasts for PDR, GEX and NKG** on the Ho Chi Minh City Stock Exchange, 306 daily prices from January 2023 to March 2024. Part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio).
 
-**Pages:** [Landing](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/) · [Scroll presentation](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/presentation/) · [Research report](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/report/)
+**Pages:** [Landing](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/) · [Presentation](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/presentation/) · [Research report](https://lenguyenquocthang.github.io/asset-pricing-toolkit-hose/report/)
 
 ## Method
 
@@ -30,7 +30,7 @@ One sample of 306 sessions with a single sharp decline; low test power at the 99
 
 | Path | Content |
 |---|---|
-| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `presentation/` | Presentation (Vietnamese/English) |
 | `report/` | Research report (VI/EN) |
 | `data/` | How to obtain the data (files not included) |
 | `code/` | Python code, results (JSON) and figure |
