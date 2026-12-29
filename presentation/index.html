@@ -259,7 +259,12 @@ html body header.top .nav button{width:24px;height:24px;line-height:1;padding:0}
 @media(min-width:901px) and (max-width:1430px){html body .step[data-m=full] .body{max-width:424px}}
 
 html body .rail .k,html body #fig,html body .hero .stats span,html body .dv .cap{text-transform:none;letter-spacing:.06em}
-</style></head>
+</style><style id="layout-guard">@media(min-width:901px) and (max-height:780px){html body .tbl td,html body .tbl th{padding:3px 8px;line-height:1.38}}@media(min-width:901px) and (max-width:1480px){html body header.top #pills{gap:3px}html body header.top #pills>*{padding-left:5px;padding-right:5px;font-size:10.6px;letter-spacing:-.025em}}@media(min-width:901px) and (max-width:1340px){html body header.top #pills>*{padding-left:3px;padding-right:3px;font-size:9.8px;letter-spacing:-.04em}html body header.top .brand{font-size:13px}}</style><style id="layout-guard">h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}html body .nw{display:inline;white-space:nowrap;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
+html body #refs{position:relative;z-index:12;box-sizing:border-box;width:auto;max-width:none;min-height:100vh;margin:0;padding:calc(var(--hh) + 48px) max(24px,7vw) 80px;background:var(--bg)}
+html body #refs ol{max-width:none}html body #refs a{white-space:nowrap}
+@media(min-width:1000px){html body #refs ol{columns:2;column-gap:clamp(44px,5vw,100px)}html body #refs li{break-inside:avoid;margin:0 0 10px;line-height:1.55}}
+body.inrefs :is(#stage,.stage,#pan,#ov,#dots,#ctl){opacity:0!important;pointer-events:none!important;transition:opacity .35s!important}
+html body #refs{border-top:3px solid var(--ink)}html body #refs h2{margin:0 0 20px}</style><style id="layout-guard">html body h1{line-height:1.19!important}</style></head>
 <body data-m="full" data-s="l">
 <header class="top">
  <div class="row"><span class="brand" data-k="brand"></span><span id="pills"></span><button class="pill" id="lg" aria-label="Language"><span data-l="vi" class="on">VI</span><span data-l="en">EN</span></button><button class="pill" id="th" data-k="th">Sáng/Tối</button></div>
@@ -317,7 +322,7 @@ function geom(m,sd){const vw=innerWidth,vh=innerHeight,hh=HH();
  if(m==='sl'){sl=14;sr=vw*.4+6;st=12;sb=14}
  else if(m==='sr'){sl=vw*.4+6;sr=14;st=12;sb=14}
  else if(m==='full'){if(sd==='r')vr=Math.min(480,vw*.37);else vl=Math.min(480,vw*.37)}
- return{w:vw-sl-sr-vl-vr,h:vh-hh-st-sb}}
+ return{w:document.documentElement.clientWidth-sl-sr-vl-vr,h:vh-hh-st-sb}}
 const tip=()=>$('#tip');
 function showTip(txt,e){const t=tip();t.innerHTML=txt;t.style.left=Math.min(innerWidth-290,e.clientX+14)+'px';t.style.top=(e.clientY+16)+'px';t.classList.add('on')}
 function hideTip(){tip().classList.remove('on')}
@@ -833,7 +838,10 @@ function activate(i){if(i===active)return;active=i;const s=STEPS[i];stepEls.forE
  if(s.ch!==lastCh){setPal(s.ch);if(s.ch>0)showLT(s.ch);lastCh=s.ch}
  swapTo(s,i)}
 const goTo=i=>{i=clamp(i,0,STEPS.length-1);stepEls[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
-let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),50)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e))}
+let io=null;function observe(){io&&io.disconnect();const mb=mobile();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){clearTimeout(observe.t);const i=+e.target.dataset.i;observe.t=setTimeout(()=>activate(i),50)}}),{rootMargin:mb?'-58% 0px -38% 0px':'-45% 0px -50% 0px'});stepEls.forEach(e=>io.observe(e));if(!observe.s){observe.s=1;
+ /* cuộn nhanh hoặc kéo thanh cuộn: khi dừng, luôn hiện đúng phần đang đứng */
+ const settle=()=>{const mid=innerHeight*(mobile()?.6:.475);let k=-1;stepEls.forEach((e,i)=>{if(e.getBoundingClientRect().top<=mid)k=i});if(k>=0)activate(k);const r=document.body.classList.contains('inrefs'),P=[...$('#pills').children];if(true&&k>=0)P.forEach((b,i)=>b.classList.toggle('on',r?i===P.length-1:i===STEPS[Math.max(0,active)].ch))};
+ let tm;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(settle,90)},{passive:true})}}
 function fill(){
  stepEls.length=0;$('#col').innerHTML='';
  STEPS.forEach((s,i)=>{const d=document.createElement('article');d.className='step';d.dataset.i=i;d.dataset.m=s.m;d.dataset.s=s.sd||'l';d.id='s'+(i+1);
@@ -862,7 +870,6 @@ function build(){applyLang();applyStatic();fill();
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{observe();resetView()},250)});
  $('#stage').addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t&&t.getAttribute('data-tip')){showTip(t.getAttribute('data-tip'),e)}else hideTip()});
  new IntersectionObserver(es=>es.forEach(e=>{const lv=e.intersectionRatio<.5&&e.boundingClientRect.top<0;document.body.classList.toggle('live',lv);if(!lv&&e.intersectionRatio>.6)[...$('#pills').children].forEach(b=>b.classList.remove('on'))}),{threshold:[0,.2,.4,.5,.6,1]}).observe($('#hero'));
- new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('inrefs',e.isIntersecting))).observe($('#refs'));
  observe();activate(0)}
 
 
@@ -901,4 +908,13 @@ var t;function go(){clearTimeout(t);t=setTimeout(fit,120)}
 addEventListener('load',go);addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go);
 new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('click',go);go()})();</script><script id="homelink">(function(){var b=document.querySelector('header .brand,.bar .brand');if(!b)return;function go(e){if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();location.href='../index.html'}
-b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script></body></html>
+b.style.cursor='pointer';b.setAttribute('title','Trang tổng quan · Overview');if(b.tagName==='A')b.setAttribute('href','../index.html');else{b.setAttribute('role','link');b.tabIndex=0;b.addEventListener('keydown',go)}b.addEventListener('click',go)})()</script><script id="layout-guard-js">(function(){var r=document.getElementById('refs');if(!r)return;var s=[].slice.call(document.querySelectorAll('#stage,.stage,#pan')).filter(function(e){return getComputedStyle(e).position==='fixed'})[0];function f(){var b=s?s.getBoundingClientRect():null,y=b&&b.height>40?b.bottom-innerHeight*.06:innerHeight*.66;document.body.classList.toggle('inrefs',r.getBoundingClientRect().top<y)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+window.__nw=function(root){
+ var T=/COVID-19|\d+\s×\s\d+(?:\s=\s\d+(?:\s(?:quan sát|observations))?)?|\d+–\d+|S&P 500|VN-Index|Student-t|p-value|[A-Z]{2,}-[A-Z]{2,}|Rot-[A-Z]\w+|(?<![\p{L}\d])[pt](?:\s?bootstrap)?\s?[=<>≥≤]\s?[−-]?\d[\d.,]*\d|(?<![\p{L}])(?:Bảng|Hình|Phần|Chương|Table|Figure|Section)\s\d+|\d[\d.,]*%?\s(?:tuần|phiên|năm|điểm|ngày|lần|quý|tháng|đồng|USD|cent|biến|dòng|hồ sơ|ngân hàng|thị trường|quan sát|weeks?|sessions?|years?|days?|times|months?|points?|banks?|markets?|observations?)(?![\p{L}])/gu;
+ root=root||document;var L=[];
+ root.querySelectorAll('p,li,h1,h2,h3,h4,td,th,dd,dt,figcaption,div>span,.stat span,.ez,.q,.sum').forEach(function(e){if(e.closest('svg,.katex,header,nav,button,.stage,#ov,#lbl'))return;
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.parentElement.closest('.nw,.katex,script,style,code,sub,sup'))continue;T.lastIndex=0;if(T.test(t.data)&&!/\$/.test(t.data))L.push(t)}});
+ L=[...new Set(L)];L.forEach(function(t){var f=document.createDocumentFragment(),i=0,m;T.lastIndex=0;while(m=T.exec(t.data)){if(m.index>i)f.append(t.data.slice(i,m.index));var s=document.createElement('span');s.className='nw';s.textContent=m[0];f.append(s);i=m.index+m[0].length}if(i<t.data.length)f.append(t.data.slice(i));t.replaceWith(f)})};
+(function(){var k;function go(){clearTimeout(k);k=setTimeout(function(){window.__nw()},120)}go();addEventListener('load',go);new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('click',go)})();
+</script></body></html>
